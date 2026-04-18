@@ -3,6 +3,7 @@ package org.learning.transform;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.learning.models.Pet;
+import org.learning.models.PetWrapper;
 
 import java.util.List;
 
@@ -42,6 +43,7 @@ public class TransformDataImplJson implements TransformData {
         }
     }
 */
+
     @Override
     public String deSerialize(List<Pet> data) {
         try {
@@ -51,19 +53,15 @@ public class TransformDataImplJson implements TransformData {
         }
     }
 
-    /**
-     *  The following is the implementation to fix the exception "com.fasterxml.jackson.databind.exc.MismatchedInputException."
-     *   @Override
-     *   public List<Pet> serializes(String data) {
-     *         try {
-     *             var petWrapper = mapper.readValue(data, new TypeReference<PetWrapper>() {
-     *             });
-     *             return petWrapper.getPets();
-     *         } catch (Exception e) {
-     *             throw new RuntimeException(e);
-     *         }
-     *     }
-     */
-
+    @Override
+    public List<Pet> serializes(String data) {
+        try {
+            var petWrapper = mapper.readValue(data, new TypeReference<PetWrapper>() {
+            });
+            return petWrapper.getPets();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 }
